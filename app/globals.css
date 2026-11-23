@@ -174,3 +174,35 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-nudge-in { animation: none; }
 }
+
+/* ── Feestdagen (SeasonalDecor): pepernoten/sneeuw, lampjes, mutsje ── */
+@keyframes season-fall {
+  0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  8%   { opacity: 0.85; }
+  50%  { transform: translate3d(var(--drift, 0px), 50vh, 0) rotate(180deg); }
+  92%  { opacity: 0.85; }
+  100% { transform: translate3d(0, 105vh, 0) rotate(360deg); opacity: 0; }
+}
+.season-particle {
+  animation-name: season-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes season-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+.season-light {
+  animation: season-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes season-hat-in {
+  from { opacity: 0; transform: translateY(-8px) rotate(-30deg); }
+}
+.season-hat {
+  animation: season-hat-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-fall { display: none; }
+  .season-light, .season-hat { animation: none; }
+}

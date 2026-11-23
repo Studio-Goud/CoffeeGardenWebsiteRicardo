@@ -7,6 +7,7 @@ import LogoDefs from "@/components/LogoDefs";
 import { CartProvider } from "@/components/cart/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
 import HoningNudge from "@/components/cart/HoningNudge";
+import SeasonalDecor from "@/components/SeasonalDecor";
 import { WEBSHOP_OPEN } from "@/lib/products";
 
 const inter = Inter({
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           {WEBSHOP_OPEN && <CartDrawer />}
           {WEBSHOP_OPEN && <HoningNudge />}
+          <SeasonalDecor />
         </CartProvider>
       </body>
     </html>
