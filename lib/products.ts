@@ -132,6 +132,7 @@ export const GIFTS: Gift[] = [
   { id: "magneet-rotterdam", naam: "Magneet Rotterdam", categorie: "Voor onderweg", prijs: 4.95 },
 
   // Blikken
+  { id: "giftbox-png-timor", naam: "Specialty cadeaubox Papua New Guinea & Timor-Leste", categorie: "Blikken", sub: "2 × 125 gram bonen in blik", prijs: 24.99 },
   { id: "stroopwafels-blik", naam: "Stroopwafels in blik", categorie: "Blikken", prijs: 6.95 },
   { id: "speculaas-blik", naam: "Speculaas in blik", categorie: "Blikken", prijs: 11.95 },
 
@@ -241,6 +242,7 @@ const CADEAU_FOTOS = new Set([
   "delfts-kom", "delfts-peper-zout", "tulpen-mok", "tulpen-shotglas",
   "tulpen-onderzetters", "thermofles-tulpen", "thermofles-sterrennacht",
   "thermofles-rotterdam", "stroopwafels-blik", "speculaas-blik",
+  "giftbox-png-timor",
   // Honing & bijenwas, vers van de imker
   "honing-bloemen-creme", "honing-fruit", "honing-linde", "honing-biesbosch",
   "honing-acacia", "honing-kastanje", "honing-oranjebloesem",

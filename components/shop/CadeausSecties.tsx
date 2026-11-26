@@ -168,6 +168,16 @@ const onderweg: Product[] = [
 
 const blikken: Product[] = [
   {
+    naam: "Specialty cadeaubox · Papua New Guinea & Timor-Leste",
+    verhaal:
+      "Twee blikken van 125 gram met 100% Arabica-bonen in een rijk geïllustreerde box. De Papua New Guinea is een Typica van 1.800 meter uit de Eastern Highlands, met de hand geplukt en gewassen, en zacht als een dessert: noten, bruine suiker, vanille en een frisse toets van zwarte thee. Daarnaast een volle, ronde Arabica uit Timor-Leste. Proef ze naast elkaar.",
+    prijs: euro(24.99),
+    img: "/cadeaus/giftbox-png-timor.jpg",
+    giftId: "giftbox-png-timor",
+    badge: "Nieuw",
+    alt: "Geopende cadeaubox met twee koffieblikken: Arabica uit Timor-Leste en Tiramisu uit Papua New Guinea",
+  },
+  {
     naam: "Stroopwafels in blik",
     verhaal:
       "Echte Goudse stroopwafels in een Rotterdams bewaarblik. Als de wafels op zijn, is het blik nog lang niet klaar.",
