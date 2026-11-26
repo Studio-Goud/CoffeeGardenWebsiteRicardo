@@ -5,7 +5,6 @@ import { BranchIllustration } from "./Illustrations";
 
 const nav = [
   { href: "/assortiment", label: "Webshop" },
-  { href: "/workshops", label: "Workshops" },
   { href: "/winkel", label: "De winkel" },
 ];
 

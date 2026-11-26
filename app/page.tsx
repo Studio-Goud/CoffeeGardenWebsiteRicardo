@@ -55,7 +55,6 @@ const localProducts = [
 
 const marqueeItems = [
   "Vers gebrande koffiebonen",
-  "Workshops & high tea",
   "Thee & matcha",
   "Masala chai",
   "Lokale lekkernijen",

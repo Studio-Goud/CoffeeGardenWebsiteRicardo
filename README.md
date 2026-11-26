@@ -19,7 +19,7 @@ npm run dev
 
 ## Structuur
 
-- `app/` — pagina's: home, assortiment (+ detail per koffie), winkel, workshops
+- `app/` — pagina's: home, assortiment (+ detail per koffie), winkel
 - `lib/products.ts` — alle koffies + prijzen (zelfde als op het bord in de winkel)
 - `components/Illustrations.tsx` — bespoke lijn-illustraties (geen emoji, geen icon-library)
 - `components/Icons.tsx` — eigen getekende UI-icoontjes in dezelfde stijl

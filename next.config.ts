@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: dir,
   },
+  // Workshops staan tijdelijk offline tot er iemand is die ze geeft;
+  // de oude pagina staat in de git-geschiedenis (commit vóór deze).
+  async redirects() {
+    return [{ source: "/workshops", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {
