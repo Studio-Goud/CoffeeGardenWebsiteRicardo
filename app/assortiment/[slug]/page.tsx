@@ -178,7 +178,7 @@ export default async function CoffeeDetailPage({
               </div>
               <p className="text-xs text-espresso-400 mt-5 text-center">
                 {WEBSHOP_OPEN
-                  ? "Bundelprijs geldt bij afhalen in de winkel. Verzenden kan ook: €15 per zak plus PostNL-verzendkosten."
+                  ? "Bundelprijs geldt bij afhalen én verzenden. Bij verzenden komen er PostNL-verzendkosten bij."
                   : "Alle koffie is af te halen in de winkel, gratis gemalen op jouw zetmethode."}
               </p>
             </div>

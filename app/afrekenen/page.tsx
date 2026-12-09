@@ -81,7 +81,7 @@ export default function AfrekenenPage() {
   const gekozen: Fulfilment = verzendenKan ? fulfilment : "afhalen";
   const totaal =
     totalen === null ? 0 : gekozen === "afhalen" ? totalen.afhalen : (totalen.verzenden ?? totalen.afhalen);
-  const voordeel = totalen && gekozen === "afhalen" ? totalen.koffieLos - totalen.koffieAfhalen : 0;
+  const voordeel = totalen ? totalen.koffieLos - totalen.koffieAfhalen : 0;
 
   const set =
     (k: keyof typeof form) =>
@@ -351,7 +351,7 @@ export default function AfrekenenPage() {
                     Afhalen in de winkel
                   </p>
                   <p className="text-sm text-espresso-500 leading-relaxed">
-                    Bergselaan 291-A, Rotterdam. Gratis, mét bundelvoordeel
+                    Bergselaan 291-A, Rotterdam. Gratis ophalen, mét bundelvoordeel
                     vanaf 2 zakken koffie.
                   </p>
                 </button>
@@ -373,7 +373,7 @@ export default function AfrekenenPage() {
                   </p>
                   <p className="text-sm text-espresso-500 leading-relaxed">
                     {verzendenKan
-                      ? `${euro(SHIPPING_COST)} verzendkosten per bestelling. Koffie ${euro(BAG_PRICE)} per zak, zonder bundelkorting.`
+                      ? `${euro(SHIPPING_COST)} verzendkosten per bestelling. Ook mét bundelvoordeel vanaf 2 zakken koffie.`
                       : "Niet beschikbaar: de producten van de imker in je wagen zijn alleen af te halen."}
                   </p>
                 </button>
@@ -491,7 +491,7 @@ export default function AfrekenenPage() {
                 </div>
                 {voordeel > 0 && (
                   <div className="flex justify-between text-sage-700">
-                    <span>Bundelvoordeel bij afhalen</span>
+                    <span>Bundelvoordeel</span>
                     <span className="tabular-nums">−{euro(voordeel)}</span>
                   </div>
                 )}

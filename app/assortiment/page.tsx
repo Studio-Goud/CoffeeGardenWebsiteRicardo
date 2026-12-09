@@ -165,7 +165,7 @@ async function AssortimentContent({
             </div>
             <p className="mt-3 text-xs text-espresso-500">
               Mix &amp; match: elke combinatie van onze koffies telt mee.
-              Bundelvoordeel geldt bij afhalen in de winkel.
+              Bundelvoordeel geldt bij afhalen én verzenden.
             </p>
           </div>
         </div>

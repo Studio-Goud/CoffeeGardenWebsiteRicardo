@@ -106,7 +106,7 @@ export default function CartDrawer() {
             <BagIcon className="w-12 h-12 text-sage-400" />
             <p className="text-espresso-500 text-sm leading-relaxed">
               Je winkelwagen is nog leeg. Vanaf 2 zakken koffie krijg je
-              bundelvoordeel bij afhalen, en ook de cadeaus leg je zo opzij.
+              bundelvoordeel, en ook de cadeaus leg je zo opzij.
             </p>
             <Link
               href="/assortiment"
@@ -215,8 +215,8 @@ export default function CartDrawer() {
                 </p>
               )}
               <p className="text-xs text-espresso-400">
-                Bundelvoordeel geldt alleen bij afhalen. Definitieve keuze maak
-                je bij het afrekenen.
+                Bundelvoordeel geldt bij afhalen én verzenden. Definitieve keuze
+                maak je bij het afrekenen.
               </p>
               <Link
                 href="/afrekenen"

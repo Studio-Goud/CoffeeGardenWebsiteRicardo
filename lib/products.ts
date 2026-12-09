@@ -11,8 +11,8 @@
  *
  * Prijzen zijn bewust simpel: elke koffiezak is standaard 500 gram en kost
  * €15, ongeacht welke koffie. Meerdere zakken zijn voordeliger (2 voor €28,
- * 3 voor €38) — dat bundelvoordeel geldt alleen bij afhalen in de winkel.
- * Verzenden kan ook: €15 per zak plus PostNL-verzendkosten (SHIPPING_COST).
+ * 3 voor €38). Dat bundelvoordeel geldt bij afhalen én bij verzenden;
+ * bij verzenden komen daar de PostNL-verzendkosten (SHIPPING_COST) bij.
  */
 
 export type RoastLevel = "light" | "medium" | "medium-dark" | "dark";
@@ -32,7 +32,7 @@ export const WEBSHOP_OPEN = true;
 
 /**
  * Staffelprijzen in euro's (zelfde als op het bord in de winkel).
- * De bundelkorting geldt alleen bij afhalen in de winkel.
+ * De bundelkorting geldt bij afhalen én bij verzenden.
  */
 export const BUNDLES = [
   { qty: 1, label: "1 zak", price: 15 },
@@ -223,7 +223,7 @@ export function berekenTotalen(lines: CartLine[]): OrderTotalen | null {
   const afhalen = koffieAfhalen + cadeaus;
   const verzenden = bevatAfhalenAlleen
     ? null
-    : koffieLos + cadeaus + (lines.length > 0 ? SHIPPING_COST : 0);
+    : koffieAfhalen + cadeaus + (lines.length > 0 ? SHIPPING_COST : 0);
   return { zakken, koffieLos, koffieAfhalen, cadeaus, bevatAfhalenAlleen, afhalen, verzenden };
 }
 
@@ -274,9 +274,9 @@ export function pickupTotal(bags: number): number {
   return total;
 }
 
-/** Totaalprijs bij verzenden: géén bundelkorting, plus verzendkosten. */
+/** Totaalprijs bij verzenden: zelfde bundelprijs, plus verzendkosten. */
 export function shippingTotal(bags: number): number {
-  return bags * BAG_PRICE + (bags > 0 ? SHIPPING_COST : 0);
+  return pickupTotal(bags) + (bags > 0 ? SHIPPING_COST : 0);
 }
 
 export interface Coffee {
