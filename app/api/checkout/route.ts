@@ -27,6 +27,10 @@ interface CheckoutBody {
   postcode?: string;
   plaats?: string;
   opmerking?: string;
+  /** "app": besteld in de Coffee Garden-app; na betalen terug naar de app. */
+  bron?: "app";
+  /** Kenmerk van de app voor de bedankt-pagina (alleen bij bron "app"). */
+  ref?: string;
 }
 
 const SITE_URL = process.env.SITE_URL ?? "https://www.coffeegarden.nl";
@@ -37,6 +41,9 @@ function clean(s: unknown, max: number): string {
   if (typeof s !== "string") return "";
   return s.replace(/[\r\n\t\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 }
+
+const APP_URL = process.env.APP_URL ?? "https://app.coffeegarden.nl";
+const REF_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
 const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
 
@@ -78,6 +85,10 @@ export async function POST(req: Request) {
     typeof body.email !== "string" ||
     !EMAIL_RE.test(body.email.trim())
   ) {
+    return NextResponse.json({ error: "invalid_order" }, { status: 400 });
+  }
+  const viaApp = body.bron === "app";
+  if (viaApp && (typeof body.ref !== "string" || !REF_RE.test(body.ref))) {
     return NextResponse.json({ error: "invalid_order" }, { status: 400 });
   }
 
@@ -146,7 +157,10 @@ export async function POST(req: Request) {
   const payment = {
     amount: { currency: "EUR", value: totaal.toFixed(2) },
     description: `Coffee Garden bestelling: ${onderdelen.join(" en ")}`,
-    redirectUrl: `${SITE_URL}/afrekenen/bedankt`,
+    // Vanuit de app terug naar de app, met het kenmerk van de app erbij.
+    redirectUrl: viaApp
+      ? `${APP_URL}/winkel/bedankt?ref=${encodeURIComponent(body.ref as string)}`
+      : `${SITE_URL}/afrekenen/bedankt`,
     ...(SITE_URL.startsWith("https://")
       ? { webhookUrl: `${SITE_URL}/api/checkout/webhook` }
       : {}),
@@ -160,6 +174,7 @@ export async function POST(req: Request) {
         : "Afhalen in de winkel",
       bestelling,
       opmerking: clean(body.opmerking, 200),
+      ...(viaApp ? { bron: "app" } : {}),
     },
   };
 
