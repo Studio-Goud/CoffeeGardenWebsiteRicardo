@@ -24,6 +24,8 @@ interface MolliePayment {
     bezorging?: string;
     bestelling?: string;
     opmerking?: string;
+    /** "app" bij bestellingen uit de Coffee Garden-app. */
+    bron?: string;
     /** Gezet zodra de bestelmail is verstuurd, tegen dubbele mails. */
     mailVerstuurd?: boolean;
   };
@@ -40,7 +42,7 @@ async function stuurBestelmail(p: MolliePayment): Promise<boolean> {
   const regels = (m.bestelling ?? "").split(" | ").filter(Boolean);
 
   const tekst = [
-    `Nieuwe betaalde bestelling via coffeegarden.nl`,
+    `Nieuwe betaalde bestelling via ${m.bron === "app" ? "de Coffee Garden-app" : "coffeegarden.nl"}`,
     ``,
     `Naam: ${m.naam ?? "-"}`,
     `E-mail: ${m.email ?? "-"}`,
